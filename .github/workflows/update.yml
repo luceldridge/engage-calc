@@ -1,0 +1,89 @@
+name: update editor posts
+
+# Runs 4 times a day (times are in UTC), or when you press "Run workflow"
+on:
+  schedule:
+    - cron: "17 1,7,13,19 * * *"
+  workflow_dispatch:
+
+# Lets this script save posts.json into your project
+permissions:
+  contents: write
+
+concurrency: update-posts
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: read the feeds
+        shell: ruby {0}
+        run: |
+          # encoding: utf-8
+          require "json"
+          require "open-uri"
+          require "time"
+          require "cgi"
+
+          # To add a site later, add a line here
+          FEEDS = {
+            "Stereogum" => "https://stereogum.com/feed",
+          }
+          KEEP_DAYS = 60
+          FILE = "posts.json"
+
+          # Pulls the text out of one tag, like <title>...</title>
+          def text(item, tag)
+            found = item[/<#{tag}[^>]*>(.*?)<\/#{tag}>/m, 1].to_s
+            CGI.unescapeHTML(found.sub(/\A\s*<!\[CDATA\[(.*)\]\]>\s*\z/m, '\1')).strip
+          end
+
+          saved = File.exist?(FILE) ? JSON.parse(File.read(FILE, encoding: "UTF-8")) : {}
+          posts = saved["posts"] || []
+          since = saved["since"] || {}
+          known = posts.map { |p| p["link"] }
+          problems = []
+
+          FEEDS.each do |site, address|
+            begin
+              xml = URI.parse(address).open("User-Agent" => "feed-reader", open_timeout: 20, read_timeout: 30, &:read)
+              xml = xml.dup.force_encoding("UTF-8").scrub
+              found = xml.scan(/<item[ >].*?<\/item>/m).map do |item|
+                {
+                  "site" => site,
+                  "writer" => text(item, "dc:creator"),
+                  "title" => text(item, "title"),
+                  "link" => text(item, "link"),
+                  "date" => Time.parse(text(item, "pubDate")).utc.iso8601,
+                }
+              end
+              raise "no posts found in the feed" if found.empty?
+              raise "no writer names in the feed" if found.all? { |p| p["writer"].empty? }
+
+              fresh = found.reject { |p| known.include?(p["link"]) }
+              posts += fresh
+              # The first day we have posts for, so the app knows how many days to divide by
+              since[site] ||= found.map { |p| p["date"] }.min
+              puts "#{site}: #{found.size} in feed, #{fresh.size} new"
+            rescue StandardError => e
+              problems << "#{site}: #{e.message}"
+            end
+          end
+
+          # If nothing worked, stop here and leave the old file alone
+          abort problems.join("\n") if problems.size == FEEDS.size
+          problems.each { |p| puts "::warning::#{p}" }
+
+          oldest = (Time.now.utc - KEEP_DAYS * 86_400).iso8601
+          posts = posts.select { |p| p["date"] >= oldest }.sort_by { |p| p["date"] }.reverse
+          File.write(FILE, JSON.pretty_generate("updated" => Time.now.utc.iso8601, "since" => since, "posts" => posts) + "\n")
+
+      - name: save the list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posts.json
+          git commit -m "update posts"
+          git push
