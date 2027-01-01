@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T22:47:39Z",
+  "updated": "2027-01-01T23:44:59Z",
   "since": {
     "Stereogum": "2026-12-24T16:29:31Z",
     "Consequence": "2026-12-30T19:14:48Z",
@@ -11,6 +11,20 @@
     "NME": "2026-12-31T09:39:36Z"
   },
   "posts": [
+    {
+      "site": "Billboard",
+      "writer": "Ashley Iasimone",
+      "title": "First Look at Def Leppard Documentary ‘Long Live Def Leppard’ Arrives",
+      "link": "https://www.billboard.com/music/rock/def-leppard-documentary-trailer-release-date-long-live-1236415938/",
+      "date": "2027-01-01T23:28:46Z"
+    },
+    {
+      "site": "Consequence",
+      "writer": "Alex Young",
+      "title": "Dave Chappelle “Very Hopeful” for a Chappelle’s Show Revival with Eddie Murphy",
+      "link": "https://consequence.net/2027/01/dave-chapppelle-chappelles-show-eddie-murphy/",
+      "date": "2027-01-01T22:57:35Z"
+    },
     {
       "site": "Consequence",
       "writer": "Alex Young",
@@ -229,17 +243,17 @@
       "date": "2027-01-01T14:00:39Z"
     },
     {
-      "site": "Rolling Stone",
-      "writer": "Andy Greene",
-      "title": "50 Years Ago Today: Genesis Launch ‘Wind & Wuthering’ Tour and Unveil New Drummer",
-      "link": "https://www.rollingstone.com/music/music-features/50-years-ago-genesis-wind-wuthering-tour-1235678488/",
-      "date": "2027-01-01T14:00:00Z"
-    },
-    {
       "site": "Billboard",
       "writer": "Gary Trust",
       "title": "27 No. 27 Hot 100 Hits for ‘27: Dolly Parton, Britney Spears, Beyoncé & More",
       "link": "https://www.billboard.com/lists/27-number-27-billboard-hot-100-chart-hits-2027/",
+      "date": "2027-01-01T14:00:00Z"
+    },
+    {
+      "site": "Rolling Stone",
+      "writer": "Andy Greene",
+      "title": "50 Years Ago Today: Genesis Launch ‘Wind & Wuthering’ Tour and Unveil New Drummer",
+      "link": "https://www.rollingstone.com/music/music-features/50-years-ago-genesis-wind-wuthering-tour-1235678488/",
       "date": "2027-01-01T14:00:00Z"
     },
     {
@@ -292,10 +306,10 @@
       "date": "2027-01-01T09:48:55Z"
     },
     {
-      "site": "Variety",
-      "writer": "Chris Willman",
-      "title": "Alicia Keys Set to Return as Grammys Host for First Time Since 2020",
-      "link": "https://variety.com/2026/music/news/alicia-keys-grammys-host-2027-return-1236987254/",
+      "site": "Billboard",
+      "writer": "Paul Grein",
+      "title": "Alicia Keys Set to Host 2027 Grammys",
+      "link": "https://www.billboard.com/music/awards/alicia-keys-2027-grammys-host-1236415685/",
       "date": "2027-01-01T05:20:00Z"
     },
     {
@@ -306,10 +320,10 @@
       "date": "2027-01-01T05:20:00Z"
     },
     {
-      "site": "Billboard",
-      "writer": "Paul Grein",
-      "title": "Alicia Keys Set to Host 2027 Grammys",
-      "link": "https://www.billboard.com/music/awards/alicia-keys-2027-grammys-host-1236415685/",
+      "site": "Variety",
+      "writer": "Chris Willman",
+      "title": "Alicia Keys Set to Return as Grammys Host for First Time Since 2020",
+      "link": "https://variety.com/2026/music/news/alicia-keys-grammys-host-2027-return-1236987254/",
       "date": "2027-01-01T05:20:00Z"
     },
     {
