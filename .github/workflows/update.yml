@@ -1,9 +1,9 @@
 name: update editor posts
 
-# Runs 4 times a day (times are in UTC), or when you press "Run workflow"
+# Runs once an hour, or when you press "Run workflow"
 on:
   schedule:
-    - cron: "17 1,7,13,19 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 # Lets this script save posts.json into your project
@@ -30,6 +30,13 @@ jobs:
           # To add a site later, add a line here
           FEEDS = {
             "Stereogum" => "https://stereogum.com/feed",
+            "Consequence" => "https://consequence.net/feed/",
+            "Music Business Worldwide" => "https://www.musicbusinessworldwide.com/feed/",
+            "Pitchfork" => "https://pitchfork.com/feed/rss",
+            "Billboard" => "https://www.billboard.com/feed/",
+            "Rolling Stone" => "https://www.rollingstone.com/music/feed/",
+            "Variety" => "https://variety.com/v/music/feed/",
+            "NME" => "https://www.nme.com/news/music/feed",
           }
           KEEP_DAYS = 60
           FILE = "posts.json"
@@ -62,7 +69,8 @@ jobs:
               raise "no posts found in the feed" if found.empty?
               raise "no writer names in the feed" if found.all? { |p| p["writer"].empty? }
 
-              fresh = found.reject { |p| known.include?(p["link"]) }
+              # Skip posts we already have, and ones credited to the site instead of a person
+              fresh = found.reject { |p| known.include?(p["link"]) || ["", site].include?(p["writer"]) }
               posts += fresh
               # The first day we have posts for, so the app knows how many days to divide by
               since[site] ||= found.map { |p| p["date"] }.min
