@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T13:54:20Z",
+  "updated": "2027-01-02T14:48:03Z",
   "since": {
     "Stereogum": "2026-12-24T16:29:31Z",
     "Consequence": "2026-12-30T19:14:48Z",
@@ -11,6 +11,13 @@
     "NME": "2026-12-31T09:39:36Z"
   },
   "posts": [
+    {
+      "site": "Billboard",
+      "writer": "Sophie Dunne",
+      "title": "Dolly Parton Is the 2027 Rose Parade’s Posthumous Grand Marshal: Here’s How to Watch the Annual Event Free Online",
+      "link": "https://www.billboard.com/culture/product-recommendations/2027-pasadena-rose-parade-how-to-watch-free-online-1236414892/",
+      "date": "2027-01-02T14:00:00Z"
+    },
     {
       "site": "NME",
       "writer": "Max Pilley",
@@ -285,17 +292,17 @@
       "date": "2027-01-01T14:00:39Z"
     },
     {
-      "site": "Billboard",
-      "writer": "Gary Trust",
-      "title": "27 No. 27 Hot 100 Hits for ‘27: Dolly Parton, Britney Spears, Beyoncé & More",
-      "link": "https://www.billboard.com/lists/27-number-27-billboard-hot-100-chart-hits-2027/",
-      "date": "2027-01-01T14:00:00Z"
-    },
-    {
       "site": "Rolling Stone",
       "writer": "Andy Greene",
       "title": "50 Years Ago Today: Genesis Launch ‘Wind & Wuthering’ Tour and Unveil New Drummer",
       "link": "https://www.rollingstone.com/music/music-features/50-years-ago-genesis-wind-wuthering-tour-1235678488/",
+      "date": "2027-01-01T14:00:00Z"
+    },
+    {
+      "site": "Billboard",
+      "writer": "Gary Trust",
+      "title": "27 No. 27 Hot 100 Hits for ‘27: Dolly Parton, Britney Spears, Beyoncé & More",
+      "link": "https://www.billboard.com/lists/27-number-27-billboard-hot-100-chart-hits-2027/",
       "date": "2027-01-01T14:00:00Z"
     },
     {
@@ -348,10 +355,10 @@
       "date": "2027-01-01T09:48:55Z"
     },
     {
-      "site": "Billboard",
-      "writer": "Paul Grein",
-      "title": "Alicia Keys Set to Host 2027 Grammys",
-      "link": "https://www.billboard.com/music/awards/alicia-keys-2027-grammys-host-1236415685/",
+      "site": "Variety",
+      "writer": "Chris Willman",
+      "title": "Alicia Keys Set to Return as Grammys Host for First Time Since 2020",
+      "link": "https://variety.com/2026/music/news/alicia-keys-grammys-host-2027-return-1236987254/",
       "date": "2027-01-01T05:20:00Z"
     },
     {
@@ -362,10 +369,10 @@
       "date": "2027-01-01T05:20:00Z"
     },
     {
-      "site": "Variety",
-      "writer": "Chris Willman",
-      "title": "Alicia Keys Set to Return as Grammys Host for First Time Since 2020",
-      "link": "https://variety.com/2026/music/news/alicia-keys-grammys-host-2027-return-1236987254/",
+      "site": "Billboard",
+      "writer": "Paul Grein",
+      "title": "Alicia Keys Set to Host 2027 Grammys",
+      "link": "https://www.billboard.com/music/awards/alicia-keys-2027-grammys-host-1236415685/",
       "date": "2027-01-01T05:20:00Z"
     },
     {
